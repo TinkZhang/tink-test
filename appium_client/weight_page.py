@@ -63,9 +63,25 @@ class WeightPage:
             [
                 (AppiumBy.ID, "app.tinks.tink:id/drawer_destination_weight"),
                 (AppiumBy.ID, "drawer_destination_weight"),
+                (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("健康")'),
                 (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("体重")'),
             ]
         )
+        weight_tab_elements = self._find_by_test_tag_now("health_nav_weight")
+        if weight_tab_elements:
+            weight_tab_elements[0].click()
+        else:
+            try:
+                self.tap_first(
+                    [
+                        (AppiumBy.ID, "app.tinks.tink:id/health_nav_weight"),
+                        (AppiumBy.ID, "health_nav_weight"),
+                        (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("体重")'),
+                    ],
+                    timeout=3,
+                )
+            except Exception:
+                pass
         self.wait_for_text("体重趋势")
 
     def tap_drawer_destination(self, tag: str) -> None:
